@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taberna El Zaguán — ejemplo de web Nexaro</title>
+<meta name="description" content="Ejemplo de web para bar/restaurante hecha por Nexaro — nombre y negocio ficticios, pensada para mostrar el estilo.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://nexaro-ia.com/ejemplos/taberna-el-zaguan/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · genre: editorial · macrostructure: Marquee Hero · theme: Salon (custom: warm olive-gold paper, wine-red accent) · enrichment: Tier A CSS azulejo pattern · nav: N6 newspaper masthead · footer: Ft1 mast-headed */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
+
+:root {
+  --color-paper:    oklch(97% 0.015 85);
+  --color-paper-2:  oklch(94% 0.018 85);
+  --color-rule:     oklch(84% 0.020 85);
+  --color-neutral:  oklch(58% 0.020 85);
+  --color-muted:    oklch(42% 0.020 80);
+  --color-ink:      oklch(19% 0.015 70);
+  --color-accent:   oklch(46% 0.150 23);
+  --color-accent-ink: oklch(97% 0.010 85);
+  --color-focus:    oklch(58% 0.180 25);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body:    "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --text-sm:   0.8rem;
+  --text-base: 1rem;
+  --text-md:   1.25rem;
+  --text-lg:   1.5625rem;
+  --text-xl:   1.9531rem;
+  --text-2xl:  2.4414rem;
+  --text-display: clamp(2.75rem, 6vw + 1rem, 5.25rem);
+
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 3.5rem;
+  --space-2xl: 6rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-paper:    oklch(15% 0.014 85);
+    --color-paper-2:  oklch(19% 0.016 85);
+    --color-rule:     oklch(32% 0.014 85);
+    --color-neutral:  oklch(62% 0.012 85);
+    --color-muted:    oklch(76% 0.010 85);
+    --color-ink:      oklch(94% 0.010 85);
+    --color-accent:   oklch(66% 0.150 25);
+    --color-accent-ink: oklch(15% 0.010 85);
+    --color-focus:    oklch(70% 0.170 25);
+  }
+}
+:root[data-theme="dark"] {
+  --color-paper:    oklch(15% 0.014 85);
+  --color-paper-2:  oklch(19% 0.016 85);
+  --color-rule:     oklch(32% 0.014 85);
+  --color-neutral:  oklch(62% 0.012 85);
+  --color-muted:    oklch(76% 0.010 85);
+  --color-ink:      oklch(94% 0.010 85);
+  --color-accent:   oklch(66% 0.150 25);
+  --color-accent-ink: oklch(15% 0.010 85);
+  --color-focus:    oklch(70% 0.170 25);
+}
+
+html, body { overflow-x: clip; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+}
+h1, h2 { text-wrap: balance; overflow-wrap: anywhere; min-width: 0; margin: 0; }
+a { color: inherit; }
+.wrap { max-width: 60rem; margin: 0 auto; padding-inline: var(--space-lg); }
+
+.back-bar {
+  padding: 14px var(--space-lg);
+  border-bottom: 1px solid var(--color-rule);
+}
+.back-bar a {
+  font-family: var(--font-outlier);
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: var(--color-muted);
+}
+.back-bar a:hover { color: var(--color-accent); }
+
+.demo-badge {
+  display: flex; justify-content: center;
+  padding: 6px 0;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-outlier);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.masthead {
+  padding: var(--space-xl) var(--space-lg) var(--space-md);
+  text-align: center;
+}
+.masthead .wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 3vw + 1rem, 2.6rem);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+.masthead .tagline {
+  margin: var(--space-sm) 0 var(--space-md);
+  font-size: var(--text-sm);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.masthead .rule {
+  border: none;
+  border-top: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+  height: 3px;
+  max-width: 22rem;
+  margin: 0 auto;
+  opacity: 0.85;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 56vh;
+  overflow: hidden;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+}
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.marquee {
+  min-height: 58vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  position: relative;
+}
+.marquee h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--text-display);
+  line-height: 1.08;
+  max-width: 18ch;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 900ms var(--ease-out) 150ms forwards;
+}
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee h1 { animation-duration: 1ms; }
+}
+.marquee .caption {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.azulejo {
+  height: 40px;
+  background-image:
+    linear-gradient(45deg, var(--color-rule) 24%, transparent 24%, transparent 76%, var(--color-rule) 76%),
+    linear-gradient(45deg, var(--color-rule) 24%, transparent 24%, transparent 76%, var(--color-rule) 76%);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+  opacity: 0.55;
+}
+
+.lede-block { padding: var(--space-2xl) var(--space-lg) var(--space-xl); text-align: center; }
+.lede {
+  max-width: 42ch;
+  margin: 0 auto var(--space-lg);
+  font-size: var(--text-md);
+  color: var(--color-muted);
+}
+.cta-group { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); }
+.btn-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-base);
+  padding: 14px 26px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: none;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background 160ms var(--ease-out);
+}
+.btn-cta:hover { transform: translateY(-1px); background: color-mix(in oklch, var(--color-accent) 88%, black); }
+.btn-cta:active { transform: translateY(0); }
+.btn-cta:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.cta-hint { font-size: var(--text-sm); color: var(--color-neutral); }
+
+.section { padding: var(--space-2xl) var(--space-lg); max-width: 36rem; margin: 0 auto; }
+.section-head {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin: 0 0 var(--space-md);
+  text-align: center;
+}
+.section h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--space-lg);
+  text-align: center;
+}
+.menu-group { margin-bottom: var(--space-lg); }
+.menu-group h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--text-base);
+  color: var(--color-muted);
+  margin: 0 0 var(--space-sm);
+  text-align: center;
+}
+.prose { margin: 0 auto; }
+.prose .lede-line { text-align: center; }
+.dish { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; }
+.dish-name { white-space: nowrap; }
+.dish-leader { flex: 1 1 auto; min-width: 12px; border-bottom: 1px dotted var(--color-rule); margin-bottom: 5px; }
+.dish-price { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--color-muted); }
+
+.prose { max-width: 60ch; font-size: var(--text-base); }
+.prose .lede-line {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  margin: 0 0 var(--space-md);
+}
+
+.info-band { background: var(--color-paper-2); padding: var(--space-2xl) var(--space-lg); }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-lg);
+  max-width: 44rem;
+  margin: 0 auto var(--space-xl);
+  text-align: center;
+}
+.info-grid .label { font-family: var(--font-outlier); font-size: var(--text-sm); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-neutral); margin: 0 0 4px; }
+.info-grid .value { margin: 0; font-size: var(--text-base); }
+.info-band .cta-group { margin-top: var(--space-lg); }
+
+footer.demo-footer { padding: var(--space-xl) var(--space-lg); text-align: center; border-top: 1px solid var(--color-rule); }
+footer.demo-footer .wordmark { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--text-lg); margin: 0 0 var(--space-sm); }
+footer.demo-footer .fine { font-size: var(--text-sm); color: var(--color-muted); margin: 4px 0; }
+footer.demo-footer a.link { text-decoration: underline; text-underline-offset: 3px; }
+footer.demo-footer a.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .marquee { min-height: 50vh; padding: var(--space-xl) var(--space-md); }
+  .section, .lede-block, .info-band { padding-inline: var(--space-md); }
+}
+</style>
+</head>
+<body>
+
+<div class="back-bar"><a href="../">← Volver a ejemplos de Nexaro</a></div>
+<div class="demo-badge">Ejemplo de web — creado por Nexaro</div>
+
+<header class="masthead">
+  <p class="wordmark">Taberna El Zaguán</p>
+  <p class="tagline">Barrio de la Zaidía · Valencia</p>
+  <hr class="rule">
+</header>
+
+<figure class="hero-photo">
+  <img src="../../images/taberna-el-zaguan-interior.jpeg" alt="Interior de la Taberna El Zaguán: barra de mármol, cartel de vermut y clientes tomando algo al mediodía" loading="lazy">
+</figure>
+
+<section class="marquee">
+  <h1>Vermut a las seis, mesa siempre lista.</h1>
+  <p class="caption">Taberna El Zaguán · así de simple podría ser tu web</p>
+</section>
+
+<div class="azulejo" role="presentation"></div>
+
+<section class="lede-block">
+  <p class="lede">Tapeo de barrio, sin prisa. Abrimos a mediodía y no cerramos hasta que se acaba el vermut de grifo.</p>
+  <div class="cta-group">
+    <a class="btn-cta" href="https://wa.me/34682841354?text=Hola!%20Vi%20el%20ejemplo%20de%20web%20de%20Nexaro%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Reservar por WhatsApp</a>
+    <p class="cta-hint">👆 pruébalo — así de fácil reservaría tu cliente</p>
+  </div>
+</section>
+
+<section class="section">
+  <p class="section-head">Desde 1998</p>
+  <h2>La carta</h2>
+
+  <div class="menu-group">
+    <h3>Para picar</h3>
+    <div class="dish"><span class="dish-name">Croquetas de jamón</span><span class="dish-leader"></span><span class="dish-price">6,50&nbsp;€</span></div>
+    <div class="dish"><span class="dish-name">Patatas bravas</span><span class="dish-leader"></span><span class="dish-price">5,00&nbsp;€</span></div>
+    <div class="dish"><span class="dish-name">Ensaladilla rusa</span><span class="dish-leader"></span><span class="dish-price">5,50&nbsp;€</span></div>
+    <div class="dish"><span class="dish-name">Pulpo a la gallega</span><span class="dish-leader"></span><span class="dish-price">12,00&nbsp;€</span></div>
+  </div>
+
+  <div class="menu-group">
+    <h3>De la casa</h3>
+    <div class="dish"><span class="dish-name">Tortilla de patatas</span><span class="dish-leader"></span><span class="dish-price">6,00&nbsp;€</span></div>
+    <div class="dish"><span class="dish-name">Vermut de grifo</span><span class="dish-leader"></span><span class="dish-price">3,00&nbsp;€</span></div>
+    <div class="dish"><span class="dish-name">Vino de la tierra, copa</span><span class="dish-leader"></span><span class="dish-price">3,50&nbsp;€</span></div>
+  </div>
+</section>
+
+<div class="azulejo" role="presentation"></div>
+
+<section class="section">
+  <p class="section-head">La casa</p>
+  <div class="prose">
+    <p class="lede-line">No cambiamos las sillas desde el 98, y no pensamos hacerlo.</p>
+    <p>La barra es de mármol gastado y el toldo verde ya es parte del barrio. A las seis en punto empieza la hora del vermut — se nota en la cola de la puerta más que en ningún reloj. Los domingos, terraza hasta que el sol lo permite.</p>
+  </div>
+</section>
+
+<section class="info-band">
+  <div class="info-grid">
+    <div>
+      <p class="label">Horario</p>
+      <p class="value">L–S · 12:00–00:00<br>Domingo · 12:00–17:00</p>
+    </div>
+    <div>
+      <p class="label">Dónde estamos</p>
+      <p class="value">Barrio de la Zaidía<br>Valencia</p>
+    </div>
+    <div>
+      <p class="label">Reservas</p>
+      <p class="value">Por WhatsApp<br>o en barra</p>
+    </div>
+  </div>
+  <div class="cta-group">
+    <a class="btn-cta" href="https://wa.me/34682841354?text=Hola!%20Vi%20el%20ejemplo%20de%20web%20de%20Nexaro%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+  </div>
+</section>
+
+<footer class="demo-footer">
+  <p class="wordmark">Taberna El Zaguán</p>
+  <p class="fine">Ejemplo de web construida por <a class="link" href="https://www.nexaro-ia.com" target="_blank" rel="noopener noreferrer">Nexaro IA</a> — así de rápido puede quedar la tuya.</p>
+  <p class="fine">© Nombre y contenido ficticios, solo para demostración.</p>
+</footer>
+</body>
+</html>
