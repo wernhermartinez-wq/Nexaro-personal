@@ -91,6 +91,9 @@ a { color: inherit; }
   border-bottom: 1px solid var(--color-rule);
 }
 .back-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-outlier);
   font-size: 0.78rem;
   text-decoration: none;
@@ -282,8 +285,24 @@ a { color: inherit; }
 footer.demo-footer { padding: var(--space-xl) var(--space-lg); text-align: center; border-top: 1px solid var(--color-rule); }
 footer.demo-footer .wordmark { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--text-lg); margin: 0 0 var(--space-sm); }
 footer.demo-footer .fine { font-size: var(--text-sm); color: var(--color-muted); margin: 4px 0; }
-footer.demo-footer a.link { text-decoration: underline; text-underline-offset: 3px; }
+footer.demo-footer a.link { display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px; }
 footer.demo-footer a.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  z-index: 100;
+  transform: translate(-50%, -160%);
+  padding: 10px 16px;
+  border-radius: 3px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out);
+}
+.skip-link:focus { transform: translate(-50%, 0); }
 
 @media (max-width: 640px) {
   .marquee { min-height: 50vh; padding: var(--space-xl) var(--space-md); }
@@ -292,6 +311,8 @@ footer.demo-footer a.link:focus-visible { outline: 2px solid var(--color-focus);
 </style>
 </head>
 <body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
 <div class="back-bar"><a href="../">← Volver a ejemplos de Nexaro</a></div>
 <div class="demo-badge">Ejemplo de web — creado por Nexaro</div>
@@ -302,8 +323,10 @@ footer.demo-footer a.link:focus-visible { outline: 2px solid var(--color-focus);
   <hr class="rule">
 </header>
 
+<main id="contenido" tabindex="-1">
+
 <figure class="hero-photo">
-  <img src="../../images/taberna-el-zaguan-interior.jpeg" alt="Interior de la Taberna El Zaguán: barra de mármol, cartel de vermut y clientes tomando algo al mediodía" loading="lazy">
+  <img src="../../images/taberna-el-zaguan-interior.jpeg" alt="Interior de la Taberna El Zaguán: barra de mármol, cartel de vermut y clientes tomando algo al mediodía" width="1672" height="941">
 </figure>
 
 <section class="marquee">
@@ -370,6 +393,8 @@ footer.demo-footer a.link:focus-visible { outline: 2px solid var(--color-focus);
     <a class="btn-cta" href="https://wa.me/34682841354?text=Hola!%20Vi%20el%20ejemplo%20de%20web%20de%20Nexaro%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
   </div>
 </section>
+
+</main>
 
 <footer class="demo-footer">
   <p class="wordmark">Taberna El Zaguán</p>

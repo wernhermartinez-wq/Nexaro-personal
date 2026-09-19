@@ -35,9 +35,11 @@
 </head>
 <body>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <header class="top">
   <div class="brand">
-    <a href="../" aria-label="Nexaro, página de inicio"><img src="../apple-touch-icon.png" alt="Nexaro" class="logo-img"></a>
+    <a href="../" aria-label="Nexaro, página de inicio"><img src="../apple-touch-icon.png" alt="Nexaro" class="logo-img" width="180" height="180"></a>
     <span class="tag">acompañamiento digital,<br>a tu medida</span>
   </div>
   <nav class="top-nav" aria-label="Navegación principal">
@@ -46,9 +48,9 @@
   </nav>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
-<section class="hero wrap" style="border-top:none;min-height:auto;padding:150px 0 60px">
+<section class="hero wrap" style="border-top:none;min-height:auto;padding-top:150px;padding-bottom:60px">
   <div>
     <div class="hero-badge r">Nexaro — Ejemplos</div>
     <h1 class="r">Así se ve tu <em>web</em>, antes de decidir nada.</h1>
@@ -72,7 +74,7 @@
     <span class="example-tag">Restaurante — cliente real</span>
     <h3>Basílico Pizzería</h3>
     <p>Sitio real de un cliente de Nexaro en Valencia. Sobre su web existente hicimos foto de portada nueva y reordenamos la tipografía para que se lea mejor — sin rehacer todo desde cero.</p>
-    <a href="https://basilico.es" target="_blank" rel="noopener" class="btn btn-primary">Ver la web real →</a>
+    <a href="https://basilico.es" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver la web real →</a>
   </div>
 
   <p class="example-soon">Más ejemplos, próximamente — vamos sumando a medida que hacemos webs para otros rubros.</p>
@@ -82,7 +84,7 @@
   <h2 class="r">¿Querés una <em>así</em> para tu negocio?</h2>
   <p class="body r">Contame qué tenés hoy y qué te está faltando. Sin compromiso, sin formulario largo.</p>
   <div class="cta-buttons r">
-    <a href="https://wa.me/34682841354?text=Hola%20Wernher%2C%20vi%20los%20ejemplos%20de%20web%20de%20Nexaro%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" class="btn btn-primary">Escribir por WhatsApp →</a>
+    <a href="https://wa.me/34682841354?text=Hola%20Wernher%2C%20vi%20los%20ejemplos%20de%20web%20de%20Nexaro%20y%20quiero%20una%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="btn btn-primary">Escribir por WhatsApp →</a>
   </div>
 </section>
 
@@ -93,10 +95,27 @@
 </footer>
 
 <script>
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('v'); obs.unobserve(e.target); } });
-  }, {threshold:0.12});
-  document.querySelectorAll('.r').forEach(function(el){ obs.observe(el); });
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    var items = document.querySelectorAll('.r');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('reveal-pending');
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ e.target.classList.add('v'); }); });
+        obs.unobserve(e.target);
+      });
+    }, {threshold:0.12});
+    try {
+      items.forEach(function(el){
+        var rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('reveal-pending');
+        obs.observe(el);
+      });
+    } catch(error) {
+      items.forEach(function(el){ el.classList.remove('reveal-pending'); });
+    }
+  }());
 </script>
 </body>
 </html>

@@ -28,15 +28,20 @@
   }
   html{scroll-behavior:smooth}
   body{background:var(--pizarra);color:var(--papel);font-family:'Karla',sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  main[id],section[id]{scroll-margin-top:90px}
   ::selection{background:var(--tiza-soft);color:var(--pizarra)}
   h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;letter-spacing:-0.01em;text-wrap:balance}
   .signature{font-family:'Caveat',cursive;font-weight:600;color:var(--tiza-soft)}
   .wrap{max-width:780px;margin:0 auto;padding:0 28px}
   @media(max-width:560px){.wrap{padding:0 20px}}
 
-  .r{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
-  .r.v{opacity:1;transform:translateY(0)}
-  @media (prefers-reduced-motion: reduce){.r{opacity:1;transform:none}}
+  .r{opacity:1;transform:none}
+  .r.reveal-pending{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+  .r.reveal-pending.v{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){.r.reveal-pending{opacity:1;transform:none;transition:none}}
+
+  .skip-link{position:fixed;top:10px;left:50%;z-index:100;transform:translate(-50%,-160%);padding:10px 16px;border-radius:5px;background:var(--tiza-soft);color:var(--pizarra);font-weight:700;text-decoration:none;transition:transform .2s ease}
+  .skip-link:focus{transform:translate(-50%,0)}
 
   header.top{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 28px;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(180deg,rgba(var(--pizarra-rgb),0.92),transparent)}
   header.top .brand{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -45,9 +50,9 @@
   header.top .tag{font-family:'Karla',sans-serif;font-size:0.68rem;color:var(--papel-quiet);letter-spacing:0.04em;line-height:1.35;text-align:center}
   @media(max-width:560px){header.top .logo-img{height:44px}header.top .tag{display:none}}
   header.top .top-nav{position:absolute;top:24px;right:28px;display:flex;align-items:center;gap:18px}
-  header.top .top-nav a{font-family:'Karla',sans-serif;font-size:0.82rem;font-weight:600;color:var(--papel-muted);text-decoration:none;letter-spacing:0.01em;transition:color .2s ease}
+  header.top .top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:'Karla',sans-serif;font-size:0.82rem;font-weight:600;color:var(--papel-muted);text-decoration:none;letter-spacing:0.01em;transition:color .2s ease}
   header.top .top-nav a:hover{color:var(--tiza-soft)}
-  @media(max-width:560px){header.top .top-nav{top:20px;right:16px;gap:11px}header.top .top-nav a{font-size:0.7rem}}
+  @media(max-width:560px){header.top .top-nav{top:8px;right:12px;gap:7px}header.top .top-nav a{min-width:44px;font-size:0.7rem}}
 
   .hero.wrap{min-height:100vh;display:flex;align-items:center;padding-top:110px;padding-bottom:70px}
   .hero-grid{display:grid;grid-template-columns:1fr 260px;gap:36px;align-items:start}
@@ -91,6 +96,9 @@
   .case-logo img{width:66%;height:66%;object-fit:contain}
   .case-quote{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;line-height:1.5;color:var(--papel);margin-bottom:12px}
   .case-meta{font-size:0.82rem;color:var(--papel-faint)}
+  .case-meta a{display:inline-flex;align-items:center;min-height:44px}
+  .inline-hit{position:relative}
+  .inline-hit::before{content:'';position:absolute;inset:-13px 0}
 
   .pricing-card{margin-top:34px;background:var(--pizarra-2);border:1px solid var(--tiza-soft);border-radius:10px;padding:32px;max-width:460px}
   .pricing-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--linea)}
@@ -116,7 +124,7 @@
 
   footer.end{padding:34px 0 50px;text-align:center;border-top:1px solid var(--linea)}
   footer.end p{font-size:0.74rem;color:var(--papel-faint)}
-  footer.end a{color:var(--tiza-soft);text-decoration:none}
+  footer.end a{display:inline-flex;align-items:center;min-height:44px;color:var(--tiza-soft);text-decoration:none}
 
   /* Inteligencia artificial para empresas */
   .ai-hero{position:relative;overflow:hidden}

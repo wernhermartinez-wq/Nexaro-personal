@@ -48,29 +48,31 @@
 </head>
 <body>
 
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
 <header class="top">
   <div class="brand">
-    <img src="apple-touch-icon.png" alt="Nexaro" class="logo-img">
+    <img src="apple-touch-icon.png" alt="Nexaro" class="logo-img" width="180" height="180">
     <span class="tag">acompañamiento digital,<br>a tu medida</span>
   </div>
   <nav class="top-nav"><a href="index.html">← Inicio</a></nav>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 
-<section class="hero wrap" style="border-top:none;min-height:auto;padding:150px 0 70px">
+<section class="hero wrap" style="border-top:none;min-height:auto;padding-top:150px;padding-bottom:70px">
   <div>
     <div class="hero-badge r">Nexaro — Valencia</div>
     <h1 class="r">Esto es lo que hay detrás de tu <em>acompañamiento mensual.</em></h1>
     <p class="hero-sub r">Tu acompañamiento de 95€/mes no es solo "te respondo cuando escribís" — es un espacio digital privado para tu negocio, con diagnóstico, hoja de ruta, tareas y seguimiento reales. Así se ve.</p>
-    <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener" class="btn btn-primary r">Entrar a la app →</a>
+    <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener noreferrer" class="btn btn-primary r">Entrar a la app →</a>
   </div>
 </section>
 
 <section class="wrap">
   <div class="sec-eyebrow r">Lo que ya conocés</div>
   <h2 class="r">El 95€/mes de tu acompañamiento es la entrada a este espacio.</h2>
-  <p class="body r">No es un producto nuevo ni un cobro aparte: es la app donde vive todo lo que hacemos juntos mes a mes. Un lugar privado de tu empresa, en <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener" style="color:var(--tiza-soft)">empresas.nexaro-ia.com/app</a>, con precio de 95€ mensuales más impuestos.</p>
+  <p class="body r">No es un producto nuevo ni un cobro aparte: es la app donde vive todo lo que hacemos juntos mes a mes. Un lugar privado de tu empresa, en <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener noreferrer" class="inline-hit" style="color:var(--tiza-soft)">empresas.nexaro-ia.com/app</a>, con precio de 95€ mensuales más impuestos.</p>
 </section>
 
 <section class="wrap">
@@ -98,8 +100,8 @@
   <h2 class="r">¿Entramos a tu espacio?</h2>
   <p class="body r">Si ya sos cliente de Nexaro, tu espacio ya existe. Si no, contame primero sobre tu negocio.</p>
   <div class="cta-buttons r">
-    <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener" class="btn btn-primary">Entrar a la app →</a>
-    <a href="https://wa.me/34682841354?text=Hola%20Wernher%2C%20vi%20la%20p%C3%A1gina%20de%20Nexaro%20para%20empresas%20y%20tengo%20una%20consulta." target="_blank" rel="noopener" class="btn btn-ghost">Prefiero preguntar por WhatsApp</a>
+    <a href="https://empresas.nexaro-ia.com/app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Entrar a la app →</a>
+    <a href="https://wa.me/34682841354?text=Hola%20Wernher%2C%20vi%20la%20p%C3%A1gina%20de%20Nexaro%20para%20empresas%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Prefiero preguntar por WhatsApp</a>
   </div>
 </section>
 
@@ -110,10 +112,27 @@
 </footer>
 
 <script>
-  var obs = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('v'); obs.unobserve(e.target); } });
-  }, {threshold:0.12});
-  document.querySelectorAll('.r').forEach(function(el){ obs.observe(el); });
+  (function(){
+    if (!('IntersectionObserver' in window)) return;
+    var items = document.querySelectorAll('.r');
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.classList.add('reveal-pending');
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ e.target.classList.add('v'); }); });
+        obs.unobserve(e.target);
+      });
+    }, {threshold:0.12});
+    try {
+      items.forEach(function(el){
+        var rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('reveal-pending');
+        obs.observe(el);
+      });
+    } catch(error) {
+      items.forEach(function(el){ el.classList.remove('reveal-pending'); });
+    }
+  }());
 </script>
 </body>
 </html>
