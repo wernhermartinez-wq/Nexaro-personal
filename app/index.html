@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu espacio privado | Nexaro</title>
+<meta name="description" content="Área privada para clientes de Nexaro.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="auth-page">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="brand">
+    <a href="/" aria-label="Nexaro, página de inicio"><img src="/apple-touch-icon.png" alt="Nexaro" class="logo-img" width="180" height="180"></a>
+    <span class="tag">acompañamiento digital,<br>a tu medida</span>
+  </div>
+  <nav class="top-nav" aria-label="Navegación principal">
+    <button class="nav-button" type="button" data-signout>Cerrar sesión</button>
+  </nav>
+</header>
+
+<main id="contenido" class="auth-main" tabindex="-1">
+  <div class="auth-loading" data-auth-loading role="status">Comprobando tu sesión…</div>
+
+  <section class="auth-card protected-card" data-protected-content hidden>
+    <div class="sec-eyebrow">Área de clientes</div>
+    <h1>Bienvenido a tu espacio <em>Nexaro.</em></h1>
+    <p class="body">Sesión iniciada como <strong data-user-email></strong>.</p>
+    <div class="private-grid">
+      <article class="promise"><div class="n">01</div><h3>Diagnóstico</h3><p>Tu punto de partida y evolución digital.</p></article>
+      <article class="promise"><div class="n">02</div><h3>Hoja de ruta</h3><p>Prioridades y próximos pasos para los siguientes 90 días.</p></article>
+      <article class="promise"><div class="n">03</div><h3>Tareas</h3><p>Seguimiento de las acciones que hacemos juntos.</p></article>
+      <article class="promise"><div class="n">04</div><h3>Recursos</h3><p>Herramientas y formación recomendadas para tu local.</p></article>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="/js/protected-route.js"></script>
+</body>
+</html>
+

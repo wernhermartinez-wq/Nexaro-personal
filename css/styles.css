@@ -172,3 +172,32 @@
   }
 
   .draft-flag{position:fixed;bottom:16px;right:16px;z-index:60;background:var(--tiza-soft);color:var(--pizarra);font-family:'Karla',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:0.05em;text-transform:uppercase;padding:6px 12px;border-radius:100px;box-shadow:var(--shadow)}
+
+  /* Supabase Auth y rutas privadas */
+  .auth-main{min-height:100vh;display:grid;place-items:center;padding:130px 24px 70px}
+  .auth-card{width:min(100%,540px);padding:36px;background:var(--pizarra-2);border:1px solid var(--linea);border-radius:12px;box-shadow:var(--shadow)}
+  .auth-card h1{font-size:clamp(1.8rem,5vw,2.45rem)}
+  .auth-card .body{margin-bottom:26px}
+  .auth-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .auth-form label{grid-column:1/-1;font-size:.82rem;font-weight:700;color:var(--papel-muted);margin-bottom:-8px}
+  .auth-form input{grid-column:1/-1;width:100%;padding:14px 15px;border:1px solid var(--linea);border-radius:5px;background:var(--pizarra);color:var(--papel);font:inherit;outline:none}
+  .auth-form input:focus{border-color:var(--tiza-soft);box-shadow:0 0 0 3px rgba(var(--tiza-soft-rgb),.12)}
+  .auth-form input::placeholder{color:var(--papel-faint)}
+  .auth-form button{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+  .auth-form .btn-ghost{border:1px solid var(--linea)}
+  .auth-form button:disabled,.nav-button:disabled{opacity:.6;cursor:wait}
+  .auth-link{grid-column:1/-1;justify-self:center;background:transparent;color:var(--tiza-soft);padding:8px;text-decoration:underline;text-underline-offset:4px}
+  .auth-message{grid-column:1/-1;padding:11px 13px;border-radius:5px;font-size:.84rem;background:rgba(var(--papel-rgb),.06);color:var(--papel-muted)}
+  .auth-message[data-type="error"]{background:rgba(var(--tiza-rgb),.14);color:#f0b29f}
+  .auth-message[data-type="success"]{background:rgba(var(--oliva-rgb),.14);color:#cbd6a8}
+  .nav-button{min-height:44px;padding:0;background:transparent;border:0;color:var(--papel-muted);font:600 .82rem 'Karla',sans-serif;cursor:pointer}
+  .nav-button:hover{color:var(--tiza-soft)}
+  .auth-loading{color:var(--papel-muted)}
+  .protected-card{width:min(100%,780px)}
+  .private-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  @media(max-width:560px){
+    .auth-card{padding:26px 20px}
+    .auth-form{grid-template-columns:1fr}
+    .auth-form .btn{grid-column:1/-1}
+    .private-grid{grid-template-columns:1fr}
+  }

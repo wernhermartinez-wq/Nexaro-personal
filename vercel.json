@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/automatizacion-ia-empresas.html",
+      "destination": "/inteligencia-artificial-para-empresas/",
+      "permanent": true
+    },
+    {
+      "source": "/agente-voz-ia.html",
+      "destination": "/inteligencia-artificial-para-empresas/",
+      "permanent": true
+    },
+    {
+      "source": "/chatbot-whatsapp-empresas.html",
+      "destination": "/inteligencia-artificial-para-empresas/",
+      "permanent": true
+    },
+    {
+      "source": "/sobre-nosotros.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
