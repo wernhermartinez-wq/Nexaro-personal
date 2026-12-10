@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/auth/:path*",
+      "source": "/(auth|app)(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -55,16 +55,7 @@
       ]
     },
     {
-      "source": "/app/:path*",
-      "headers": [
-        {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://ccebawfpmtlgmytwwhiq.supabase.co"
-        }
-      ]
-    },
-    {
-      "source": "/ejemplos/taberna-el-zaguan/:path*",
+      "source": "/ejemplos/taberna-el-zaguan(.*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
