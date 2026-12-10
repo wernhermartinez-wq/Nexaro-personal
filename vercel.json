@@ -21,6 +21,11 @@
       "source": "/sobre-nosotros.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/404.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
