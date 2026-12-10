@@ -1,0 +1,7 @@
+# Not part of the public site (strategy docs, source assets, tooling)
+docs/
+_source/
+GUIA-OFICIAL-PALETA-NEXARO-WEB.md
+.claude/
+.superpowers/
+*.md
