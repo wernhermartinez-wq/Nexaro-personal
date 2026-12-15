@@ -32,9 +32,9 @@ Resumen de lo que está decidido hoy. El detalle y la fecha están en el histori
 3. **Identidad visual:** paleta pizarra, papel, tiza terracota, tiza suave y oliva. La identidad azul/cyan está retirada (19 sep 2026). Los colores se cambian en `css/styles.css` y en la guía de paleta a la vez.
 4. **Oferta comercial:** acompañamiento mensual de 95 € + IVA desde el día 15 del mes siguiente, con alta de 199 € + IVA y sin permanencia. Aparte, la web nueva a 201 € + IVA, como oferta de lanzamiento que se cierra por número de clientes y sin fecha pública. La web se cobra con un enlace de Stripe creado a mano, fuera de la plataforma (13 dic 2026).
 5. **Qué no se publica:** documentos internos, estrategia y material fuente quedan fuera del despliegue con `.vercelignore` (`docs/`, `_source/`, la guía de paleta, `.claude/`, `.superpowers/` y `*.md`).
-6. **Seguridad:** cabeceras y CSP, `supabase-js` alojado en el propio sitio, `/auth/` y `/app/` con reglas propias (10 dic 2026).
+6. **Seguridad:** cabeceras y CSP, `supabase-js` alojado en el propio sitio, `/auth/` y `/app/` con reglas propias (10 dic 2026). Las páginas públicas permiten además los orígenes de Google que necesita el botón de Favoritos (`news.google.com`, `*.google.com`, `*.gstatic.com`; 15 dic 2026). `/auth/`, `/app/` y la demo de Taberna El Zaguán no los permiten.
 7. **SEO:** la demanda directa del nicho es pequeña. Solo 8 de 21 keywords medidas tenían volumen y la mayor llegaba a 320 búsquedas al mes. Reorientar la página de IA al nicho ganó encaje y perdió volumen: 10 búsquedas al mes frente a 110–210 de las keywords antiguas. El schema FAQ debe coincidir con el texto visible. El sitemap lleva `lastmod`.
-8. **Visibilidad en Google:** botón oficial de Favoritos en la home y en la página de IA (15 dic 2026). No se considera una garantía de más visibilidad.
+8. **Visibilidad en Google:** botón oficial de Favoritos en la home, en `/servicios/` y en la página de IA (15 dic 2026). No se considera una garantía de más visibilidad.
 
 ## Línea base para medir resultados
 
@@ -57,13 +57,19 @@ Con eso Google puede mostrar el sitio con la insignia "Favorito" en Noticias des
 - Elegibilidad: `nexaro-ia.com` aparece en la herramienta de favoritos de Google (https://www.google.com/preferences/favorites?q=nexaro-ia.com). Es un dominio raíz, como exige Google.
 - Tras el despliegue, `curl` confirma el script y el `<div>` en producción en las dos páginas.
 
-**Corrección el mismo día (CSP):** la primera versión no se dibujaba en producción. Se comprobó en el navegador: el `<div>` estaba vacío y `SWG` no existía, porque la CSP de las páginas públicas (`script-src 'self' 'unsafe-inline'`) bloqueaba `news.google.com`. Se amplió en `vercel.json`, solo en la regla de páginas públicas (no en `/auth/`, `/app/` ni en la demo de Taberna El Zaguán):
+**Corrección el mismo día (CSP, commit `e3204b5`):**
+
+*Qué falló.* La primera versión (commit `94f64a1`) no se dibujaba en producción. La verificación inicial solo comprobó con `curl` que el script y el `<div>` estaban en el HTML, no que se ejecutaran. Al abrir la web en un navegador, el `<div>` estaba vacío y `SWG` no existía. La causa: la CSP de las páginas públicas (`script-src 'self' 'unsafe-inline'`) bloqueaba `news.google.com`, y la consola mostraba el error de CSP.
+
+*Qué se cambió.* Se amplió la CSP en `vercel.json`, solo en la regla de páginas públicas (no en `/auth/`, `/app/` ni en la demo de Taberna El Zaguán):
 - `script-src` y `style-src`: `https://news.google.com`
 - `connect-src`: `https://news.google.com` y `https://*.google.com`
 - `frame-src`: `https://news.google.com`, `https://accounts.google.com` y `https://www.google.com`
 - `img-src`: `https://*.gstatic.com` y `https://*.google.com`; `font-src`: `https://fonts.gstatic.com`
 
-Lección: comprobar que un script de terceros se ejecuta (no solo que está en el HTML) y revisar la CSP antes de añadirlo.
+*Cómo se verificó.* Primero en local con la CSP nueva (el script y su iframe de servicio cargaban sin violaciones). Después en producción, en `nexaro-ia.com`: el botón "Añadir fuente a favoritos" aparece dentro de un shadow DOM, con el icono de Google, en `/`, `/servicios/` y `/inteligencia-artificial-para-empresas/`. En la home el botón tardó unos segundos y apareció tras recargar. No se probó el clic ni el flujo de añadir a favoritos, porque exige sesión de Google.
+
+*Lección.* Antes de añadir un script de terceros hay que revisar la CSP y comprobar en un navegador que se ejecuta, no solo que está en el HTML. La CSP de `vercel.json` ya no es solo `'self'`: ahora permite orígenes de Google (ver decisión 6).
 
 **También en `/servicios/`:** mismo script en el `<head>` y mismo botón en `<footer class="end">`.
 
