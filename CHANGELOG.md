@@ -1,0 +1,103 @@
+# Guía de decisiones de la página web Nexaro
+
+**Este es el documento único de decisiones, historial de cambios y evolución de nexaro-ia.com.**
+Aquí se registra qué se decidió, por qué, qué se publicó y dónde está la documentación de apoyo. Cada entrada nueva va arriba, en la sección "Historial".
+Los `*.md` están en `.vercelignore`, así que este documento no se publica.
+
+- **Repositorio:** `wernhermartinez-wq/Nexaro-personal` (rama `main`)
+- **Despliegue:** Vercel, proyecto `nexaro-personal` → https://nexaro-ia.com (cada push a `main` despliega a producción)
+- **Stack:** HTML/CSS/JS estático, sin build. Auth en `/auth/` y `/app/` con Supabase (supabase-js alojado en el propio sitio).
+
+## Documentación de apoyo
+
+Está fuera del sitio público, en `G:\GitHub Clone-Proyectos\Nexaro Paginas web\_privado-nexaro\`.
+
+| Documento | Para qué sirve |
+|---|---|
+| [GUIA-OFICIAL-PALETA-NEXARO-WEB.md](../_privado-nexaro/GUIA-OFICIAL-PALETA-NEXARO-WEB.md) | Guía de color vigente (v1.0, 19 sep 2026). La fuente de verdad son los tokens de `css/styles.css`. |
+| [docs/buyer-persona.md](../_privado-nexaro/docs/buyer-persona.md) | Nicho y buyer persona: propietario/a operativo/a de bar o restaurante. Es una hipótesis, no un perfil validado. |
+| [docs/keywords-seo.md](../_privado-nexaro/docs/keywords-seo.md) | Palabras clave del nicho y medición de volúmenes (12 oct 2026). |
+| [docs/oferta-web-nueva.md](../_privado-nexaro/docs/oferta-web-nueva.md) | Oferta de lanzamiento de web nueva: precio, condiciones y cobro (13 dic 2026). |
+| [docs/seo-baseline-2026-12-13.md](../_privado-nexaro/docs/seo-baseline-2026-12-13.md) | Línea base de Search Console antes de la reestructura de servicios. Sirve para medir después. |
+| [docs/seo-baseline-basilico-2026-12-13.md](../_privado-nexaro/docs/seo-baseline-basilico-2026-12-13.md) | Línea base equivalente de Basílico (otro sitio). |
+| [docs/gbp-api-solicitud-acceso.md](../_privado-nexaro/docs/gbp-api-solicitud-acceso.md) | Solicitud de acceso a la API de Google Business Profile (14 dic 2026). La envía el propietario. |
+| [backup-antes-de-purgar.bundle](../_privado-nexaro/backup-antes-de-purgar.bundle) y [shas-antiguos.txt](../_privado-nexaro/shas-antiguos.txt) | Copia del historial git anterior a una purga del repositorio, con los SHA antiguos de `main` y de la rama. |
+
+## Decisiones vigentes
+
+Resumen de lo que está decidido hoy. El detalle y la fecha están en el historial.
+
+1. **Nicho:** bares, cafeterías, gastrobares, pizzerías y restaurantes independientes, con un solo local y un propietario que decide. Se excluyen cadenas, discotecas y negocios solo delivery. Decidido el 11 oct 2026 a partir del documento de posicionamiento v1.0. Está pendiente de validar con unos diez establecimientos reales antes de escalar.
+2. **Voz:** tuteo en todo el sitio (12 oct 2026).
+3. **Identidad visual:** paleta pizarra, papel, tiza terracota, tiza suave y oliva. La identidad azul/cyan está retirada (19 sep 2026). Los colores se cambian en `css/styles.css` y en la guía de paleta a la vez.
+4. **Oferta comercial:** acompañamiento mensual de 95 € + IVA desde el día 15 del mes siguiente, con alta de 199 € + IVA y sin permanencia. Aparte, la web nueva a 201 € + IVA, como oferta de lanzamiento que se cierra por número de clientes y sin fecha pública. La web se cobra con un enlace de Stripe creado a mano, fuera de la plataforma (13 dic 2026).
+5. **Qué no se publica:** documentos internos, estrategia y material fuente quedan fuera del despliegue con `.vercelignore` (`docs/`, `_source/`, la guía de paleta, `.claude/`, `.superpowers/` y `*.md`).
+6. **Seguridad:** cabeceras y CSP, `supabase-js` alojado en el propio sitio, `/auth/` y `/app/` con reglas propias (10 dic 2026).
+7. **SEO:** la demanda directa del nicho es pequeña. Solo 8 de 21 keywords medidas tenían volumen y la mayor llegaba a 320 búsquedas al mes. Reorientar la página de IA al nicho ganó encaje y perdió volumen: 10 búsquedas al mes frente a 110–210 de las keywords antiguas. El schema FAQ debe coincidir con el texto visible. El sitemap lleva `lastmod`.
+8. **Visibilidad en Google:** botón oficial de Favoritos en la home y en la página de IA (15 dic 2026). No se considera una garantía de más visibilidad.
+
+## Línea base para medir resultados
+
+Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, la oferta y la reestructura de `/servicios/`): **2 clics y 166 impresiones**. Solo la consulta "inteligencia artificial para restaurantes" es del nicho actual (1 impresión, posición 50). Detalle en `docs/seo-baseline-2026-12-13.md`.
+
+---
+
+# Historial
+
+## 2026-12-15 — Botón "Favoritos" de Google
+
+**Qué:** se añadió el botón oficial de Google para que los lectores agreguen nexaro-ia.com a sus favoritos (antes "Fuentes preferidas").
+Con eso Google puede mostrar el sitio con la insignia "Favorito" en Noticias destacadas y, según Google, también como enlace de respaldo en Modo IA y AI Overviews.
+
+**Dónde:** `index.html` y `inteligencia-artificial-para-empresas/index.html` (commit `94f64a1`).
+- Antes de `</head>`: `<script async src="https://news.google.com/swg/js/v1/publisher.js"></script>`
+- Dentro de `<footer class="end">`: `<div google-favorites-btn data-lang="es" data-label="source"></div>` (texto "Agregar fuente a favoritos", en español).
+
+**Comprobaciones hechas:**
+- Elegibilidad: `nexaro-ia.com` aparece en la herramienta de favoritos de Google (https://www.google.com/preferences/favorites?q=nexaro-ia.com). Es un dominio raíz, como exige Google.
+- Tras el despliegue, `curl` confirma el script y el `<div>` en producción en las dos páginas.
+
+**Pendiente (requiere cuenta de Google del propietario):**
+1. Probar el botón en la web en vivo, con sesión de Google iniciada.
+2. En Search Console, verificar que el sitio esté incluido en las funciones de IA generativa (condición de Google para aparecer en Modo IA y AI Overviews).
+3. Valorar añadir el botón a más páginas (`servicios/`) y medir el efecto contra la línea base.
+
+**Referencia:** https://developers.google.com/search/docs/appearance/preferred-sources (la función se llama ahora "Favoritos"; el atributo antiguo `google-add-preferred-source-btn` sigue funcionando).
+
+## Diciembre 2026 — Servicios y estructura comercial
+
+- **13 dic** — Página de **servicios y precios** (`/servicios/`), enlazada desde el menú y el sitemap. Se añadió la oferta de lanzamiento de web nueva (ver `docs/oferta-web-nueva.md`), el recorrido completo y la nota de facturación del día 15. Después se reestructuró alrededor de la búsqueda de precio y se retituló la página de IA para restaurantes. La home pasó a la estructura de diez puntos, con corrección de las viñetas de ideas clave.
+- **11 dic** — Home: pie de foto del fundador, credenciales y recomendación de IA. Título exacto del máster, sin las horas en el texto de credenciales.
+
+## 10 dic 2026 — Endurecimiento técnico y SEO
+
+- Cabeceras de seguridad y CSP. `supabase-js` pasó a alojarse en el propio sitio. La CSP se ajustó con orígenes regex para `/auth/`, `/app/` y la demo.
+- Documentos internos excluidos del despliegue (`.vercelignore`) y movidos a `_privado-nexaro`. El hero de 3,7 MB en PNG se reemplazó por WebP.
+- Sitemap con `lastmod` y caché de imágenes de una semana.
+- El schema FAQ ahora coincide con el texto visible y enlaza a URLs canónicas.
+- Página 404 propia, con redirección de `/404.html` a la home.
+- Se hizo una copia del historial git antes de purgar el repositorio (ver `backup-antes-de-purgar.bundle`).
+
+## Octubre 2026 — Reposicionamiento a bares y restaurantes
+
+- **12 oct** — Login con Supabase y área privada `/app/`. Página de ejemplos alineada con el nicho y voz unificada en tuteo. Medición de keywords del nicho (`docs/keywords-seo.md`).
+- **11 oct** — Reposicionamiento de la home, de `empresas` (ahora panel de seguimiento para bares y restaurantes) y de la página de IA para el nicho de hostelería. Buyer persona (`docs/buyer-persona.md`).
+
+## Septiembre 2026 — Lanzamiento y construcción de la web
+
+- **19 sep** — Refuerzo de accesibilidad y comportamiento responsive. Se retiró la identidad azul antigua y se publicó la guía de paleta.
+- **11 sep** — Página de **ejemplos**: demo Taberna El Zaguán y showcase de Basílico.
+- **5 sep** — Landing de **servicios de IA**. Sección teaser de la app Nexaro con captura. Reescritura de la sección de dolores con las 5 promesas rotas de las agencias. Gancho del hero centrado en lo que hace Nexaro. Logo real de Basílico como avatar. Acentos de color en titulares y ajuste del espaciado vertical.
+- **4 sep** — Página `empresas.html` para la suscripción a la app Nexaro. El enlace Empresas abre en pestaña nueva.
+- **3 sep** — Logo, foto del hero y retoques de copy. SEO base: título y meta description, canonical, favicon, Open Graph/Twitter, JSON-LD LocalBusiness, `robots.txt` y `sitemap.xml`. Foto del hero extraída de base64 a archivo cacheable. Se retiró `plan.html` del sitio público.
+- **2 sep** — Commit inicial: proyecto de landing Nexaro.
+
+---
+
+## Cómo añadir una entrada
+
+1. Pon la fecha y un título corto arriba del historial, en el formato de la entrada del 15 dic.
+2. Indica qué cambió, en qué archivos, el hash del commit y cómo se comprobó en producción.
+3. Si la entrada cambia algo de "Decisiones vigentes", actualiza esa sección en el mismo cambio.
+4. Anota lo pendiente que dependa de cuentas externas (Search Console, Google, etc.).
+5. Haz commit de este archivo junto al cambio (el archivo no se publica, pero el push sí lanza un despliegue sin cambios visibles).
