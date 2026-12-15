@@ -44,6 +44,20 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 # Historial
 
+## 2026-12-15 — Color de los enlaces del texto
+
+**Qué:** los enlaces dentro del texto (por ejemplo "ayuda del Perfil de Negocio", "Google Search Central" y los de "Sigue leyendo") salían con los colores por defecto del navegador, azul y morado de visitado, sobre el fondo oscuro. Casi no se leían y no seguían la paleta. Se vio en una captura de `/` al revisar el botón de Favoritos.
+
+**Causa:** `css/styles.css` no tenía ninguna regla base para `a`. Solo los enlaces con clase (menú, botones, pie) tenían color propio.
+
+**Corrección:** dos reglas con especificidad cero, junto a `::selection`, en `css/styles.css`:
+- `:where(a){color:var(--tiza-soft);text-underline-offset:3px}`
+- `:where(a:visited){color:var(--tiza-soft)}`
+
+Con `:where()` no pisan ninguna regla con clase, así que botones, menú y pie conservan su color. El enlace usa `--tiza-soft`, el color de enlaces de la guía de paleta. Los visitados no cambian de color, decisión tomada para mantener el contraste.
+
+**Verificado en local:** en `/`, `/servicios/`, `/inteligencia-artificial-para-empresas/`, `/empresas.html`, `/ejemplos/` y `/404.html`, ningún enlace usa ya el azul ni el morado por defecto. Todos usan colores de la paleta. `/auth/` y `/app/` no se revisaron.
+
 ## 2026-12-15 — Botón "Favoritos" de Google
 
 **Qué:** se añadió el botón oficial de Google para que los lectores agreguen nexaro-ia.com a sus favoritos (antes "Fuentes preferidas").
