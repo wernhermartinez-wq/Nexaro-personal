@@ -82,7 +82,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'"
+          "value": "default-src 'self'; img-src 'self' data: https://*.gstatic.com https://*.google.com; font-src 'self' data: https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://news.google.com; style-src 'self' 'unsafe-inline' https://news.google.com; connect-src 'self' https://news.google.com https://*.google.com; frame-src https://news.google.com https://accounts.google.com https://www.google.com"
         }
       ]
     }

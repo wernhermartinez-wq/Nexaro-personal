@@ -57,10 +57,20 @@ Con eso Google puede mostrar el sitio con la insignia "Favorito" en Noticias des
 - Elegibilidad: `nexaro-ia.com` aparece en la herramienta de favoritos de Google (https://www.google.com/preferences/favorites?q=nexaro-ia.com). Es un dominio raíz, como exige Google.
 - Tras el despliegue, `curl` confirma el script y el `<div>` en producción en las dos páginas.
 
+**Corrección el mismo día (CSP):** la primera versión no se dibujaba en producción. Se comprobó en el navegador: el `<div>` estaba vacío y `SWG` no existía, porque la CSP de las páginas públicas (`script-src 'self' 'unsafe-inline'`) bloqueaba `news.google.com`. Se amplió en `vercel.json`, solo en la regla de páginas públicas (no en `/auth/`, `/app/` ni en la demo de Taberna El Zaguán):
+- `script-src` y `style-src`: `https://news.google.com`
+- `connect-src`: `https://news.google.com` y `https://*.google.com`
+- `frame-src`: `https://news.google.com`, `https://accounts.google.com` y `https://www.google.com`
+- `img-src`: `https://*.gstatic.com` y `https://*.google.com`; `font-src`: `https://fonts.gstatic.com`
+
+Lección: comprobar que un script de terceros se ejecuta (no solo que está en el HTML) y revisar la CSP antes de añadirlo.
+
+**También en `/servicios/`:** mismo script en el `<head>` y mismo botón en `<footer class="end">`.
+
 **Pendiente (requiere cuenta de Google del propietario):**
 1. Probar el botón en la web en vivo, con sesión de Google iniciada.
 2. En Search Console, verificar que el sitio esté incluido en las funciones de IA generativa (condición de Google para aparecer en Modo IA y AI Overviews).
-3. Valorar añadir el botón a más páginas (`servicios/`) y medir el efecto contra la línea base.
+3. Medir el efecto contra la línea base.
 
 **Referencia:** https://developers.google.com/search/docs/appearance/preferred-sources (la función se llama ahora "Favoritos"; el atributo antiguo `google-add-preferred-source-btn` sigue funcionando).
 
