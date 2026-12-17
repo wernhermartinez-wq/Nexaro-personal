@@ -52,7 +52,7 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 **Qué no se tocó:** las páginas `/auth/` y `/app/` siguen publicadas para los clientes, solo que ya no se enlazan desde la web pública. `empresas.html` sigue publicada, con enlaces de texto en el pie y en "Sigue leyendo".
 
-**Estado:** cambios publicados el 17 dic 2026 (commits `4dd730d` y `2b3613c`). **Revisión solicitada en Search Console el 17 dic 2026** (Problemas de seguridad, "Páginas engañosas"), con la explicación de qué se retiró y sin afirmar causa confirmada. Pendiente: respuesta de Google. Si la rechaza, retirar `/auth/` y `/app/` de la web pública.
+**Estado:** cambios publicados el 17 dic 2026 (commits `4dd730d` y `2b3613c`). **Revisión solicitada en Search Console el 17 dic 2026** (Problemas de seguridad, "Páginas engañosas"), con la explicación de qué se retiró y sin afirmar causa confirmada. **Resultado (17 dic 2026, el mismo día):** Search Console muestra "No se ha detectado ningún problema" en Problemas de seguridad, y el informe de Navegación segura ya no marca `nexaro-ia.com` (antes: "Algunas páginas de este sitio no son seguras"). **La causa no está confirmada**: se hicieron varios cambios a la vez (botón de Favoritos con su iframe, CSP, enlaces a `/auth/`) y no se sabe cuál influyó, ni si Google solo reevaluó un falso positivo. No hace falta retirar `/auth/` ni `/app/`.
 
 ### Segundo cambio el mismo día: se retira el botón de Favoritos de Google
 
@@ -69,7 +69,7 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 - Dice que implementar el botón no es necesario para aparecer como favorito.
 - Ofrece una alternativa sin JavaScript: un enlace de texto o imagen a `https://www.google.com/preferences/favorites?q=nexaro-ia.com`. No carga script ni iframe de terceros.
 
-**Si tras la revisión el aviso desaparece:** recuperar la función con el **enlace directo** en lugar del botón con script, para no volver a meter el iframe oculto. No hacerlo antes de que Google conteste.
+**Si tras la revisión el aviso desaparece:** recuperar la función con el **enlace directo** en lugar del botón con script, para no volver a meter el iframe oculto. El aviso desapareció el 17 dic 2026; queda pendiente decidir si se recupera (decisión de Wernher). Si se recupera y el aviso vuelve, la causa estaría en ese elemento.
 
 ## 2026-12-15 — Color de los enlaces del texto
 
