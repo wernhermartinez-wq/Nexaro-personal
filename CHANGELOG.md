@@ -52,7 +52,7 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 **Qué no se tocó:** las páginas `/auth/` y `/app/` siguen publicadas para los clientes, solo que ya no se enlazan desde la web pública. `empresas.html` sigue publicada, con enlaces de texto en el pie y en "Sigue leyendo".
 
-**Pendiente:** publicar el cambio y comprobar si el aviso desaparece. Si no, pedir la revisión en Search Console (la pulsa Wernher) o retirar `/auth/` y `/app/`.
+**Estado:** cambios publicados el 17 dic 2026 (commits `4dd730d` y `2b3613c`). **Revisión solicitada en Search Console el 17 dic 2026** (Problemas de seguridad, "Páginas engañosas"), con la explicación de qué se retiró y sin afirmar causa confirmada. Pendiente: respuesta de Google. Si la rechaza, retirar `/auth/` y `/app/` de la web pública.
 
 ### Segundo cambio el mismo día: se retira el botón de Favoritos de Google
 
