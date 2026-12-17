@@ -32,9 +32,9 @@ Resumen de lo que está decidido hoy. El detalle y la fecha están en el histori
 3. **Identidad visual:** paleta pizarra, papel, tiza terracota, tiza suave y oliva. La identidad azul/cyan está retirada (19 sep 2026). Los colores se cambian en `css/styles.css` y en la guía de paleta a la vez.
 4. **Oferta comercial:** acompañamiento mensual de 95 € + IVA desde el día 15 del mes siguiente, con alta de 199 € + IVA y sin permanencia. Aparte, la web nueva a 201 € + IVA, como oferta de lanzamiento que se cierra por número de clientes y sin fecha pública. La web se cobra con un enlace de Stripe creado a mano, fuera de la plataforma (13 dic 2026).
 5. **Qué no se publica:** documentos internos, estrategia y material fuente quedan fuera del despliegue con `.vercelignore` (`docs/`, `_source/`, la guía de paleta, `.claude/`, `.superpowers/` y `*.md`).
-6. **Seguridad:** cabeceras y CSP, `supabase-js` alojado en el propio sitio, `/auth/` y `/app/` con reglas propias (10 dic 2026). Las páginas públicas permiten además los orígenes de Google que necesita el botón de Favoritos (`news.google.com`, `*.google.com`, `*.gstatic.com`; 15 dic 2026). `/auth/`, `/app/` y la demo de Taberna El Zaguán no los permiten.
+6. **Seguridad:** cabeceras y CSP, `supabase-js` alojado en el propio sitio, `/auth/` y `/app/` con reglas propias (10 dic 2026). El 15 dic 2026 se ampliaron los orígenes de Google en la CSP pública para el botón de Favoritos; el 17 dic 2026 se revirtió (ver el historial).
 7. **SEO:** la demanda directa del nicho es pequeña. Solo 8 de 21 keywords medidas tenían volumen y la mayor llegaba a 320 búsquedas al mes. Reorientar la página de IA al nicho ganó encaje y perdió volumen: 10 búsquedas al mes frente a 110–210 de las keywords antiguas. El schema FAQ debe coincidir con el texto visible. El sitemap lleva `lastmod`.
-8. **Visibilidad en Google:** botón oficial de Favoritos en la home, en `/servicios/` y en la página de IA (15 dic 2026). No se considera una garantía de más visibilidad.
+8. **Visibilidad en Google:** el botón oficial de Favoritos se añadió el 15 dic 2026 y se retiró el 17 dic 2026 por si causaba el aviso de seguridad (hipótesis sin confirmar). En pausa; el historial tiene el código para volver a ponerlo. No se considera una garantía de más visibilidad.
 
 ## Línea base para medir resultados
 
@@ -53,6 +53,16 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 **Qué no se tocó:** las páginas `/auth/` y `/app/` siguen publicadas para los clientes, solo que ya no se enlazan desde la web pública. `empresas.html` sigue publicada, con enlaces de texto en el pie y en "Sigue leyendo".
 
 **Pendiente:** publicar el cambio y comprobar si el aviso desaparece. Si no, pedir la revisión en Search Console (la pulsa Wernher) o retirar `/auth/` y `/app/`.
+
+### Segundo cambio el mismo día: se retira el botón de Favoritos de Google
+
+**Qué:** se quitó el script `news.google.com/swg/js/v1/publisher.js` y el `<div google-favorites-btn>` de la home, `/servicios/` y la página de IA. Se restauró la CSP de las páginas públicas a la anterior a `94f64a1` (solo `'self'`, sin orígenes de Google).
+
+**Por qué:** en la web en vivo el botón inyecta un iframe oculto (1 px, `opacity: 0`, fuera de pantalla) que carga `news.google.com/swg/ui/v1/serviceiframe`, y la CSP ampliada permitía `accounts.google.com` y `*.google.com`. Un iframe invisible de otro dominio es un patrón que los sistemas anti-engaño pueden vigilar. El botón se añadió el 15 dic y el aviso apareció el 17 dic. **Es una hipótesis, no una causa confirmada**: Google no indica qué página ni elemento.
+
+**Cómo comprobarlo:** si tras la revisión el aviso desaparece, la causa era esto o algo ligado a ello. Si no, el botón se puede volver a añadir (ver la entrada "Botón Favoritos de Google" más abajo, con el código y la CSP exactos) y se sigue buscando en otro sitio (`/auth/` y `/app/`).
+
+**Efecto:** se pierde, por ahora, la posibilidad de que los lectores añadan el sitio a Favoritos de Google. La decisión 8 de "Decisiones vigentes" queda en pausa.
 
 ## 2026-12-15 — Color de los enlaces del texto
 
