@@ -44,6 +44,16 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 # Historial
 
+## 2026-12-17 — Se quitan los accesos públicos al panel de clientes
+
+**Qué:** se retiraron los botones "Entrar a mi panel →" de `empresas.html` (el de arriba y el del cierre) y los enlaces "Ver cómo es el panel →" de la home y de `/servicios/`. En el cierre de `empresas.html`, "Ver diagnóstico de mi local" pasó a ser el botón principal.
+
+**Por qué:** Search Console mostró un aviso de seguridad, "páginas engañosas" (17 dic 2026). El informe de Navegación segura marca `nexaro-ia.com` y sus rutas. Los subdominios `n8n`, `chat`, `whatsapp`, `radar` y `empresas` salen limpios. El código del repo y el HTML en vivo no tienen scripts ni formularios ajenos. No se pudo identificar la página concreta, porque Search Console da "URLs de muestra: N/D". Una hipótesis es el formulario de acceso de `/auth/` enlazado desde la web pública. Otra es el botón de Favoritos del 15 dic, que puede ser coincidencia. Ninguna está confirmada. Además, a `/auth/` solo se llega al cerrar una venta, así que no tiene por qué estar enlazado desde la web pública.
+
+**Qué no se tocó:** las páginas `/auth/` y `/app/` siguen publicadas para los clientes, solo que ya no se enlazan desde la web pública. `empresas.html` sigue publicada, con enlaces de texto en el pie y en "Sigue leyendo".
+
+**Pendiente:** publicar el cambio y comprobar si el aviso desaparece. Si no, pedir la revisión en Search Console (la pulsa Wernher) o retirar `/auth/` y `/app/`.
+
 ## 2026-12-15 — Color de los enlaces del texto
 
 **Qué:** los enlaces dentro del texto (por ejemplo "ayuda del Perfil de Negocio", "Google Search Central" y los de "Sigue leyendo") salían con los colores por defecto del navegador, azul y morado de visitado, sobre el fondo oscuro. Casi no se leían y no seguían la paleta. Se vio en una captura de `/` al revisar el botón de Favoritos.
