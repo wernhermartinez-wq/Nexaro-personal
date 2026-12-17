@@ -64,6 +64,13 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 **Efecto:** se pierde, por ahora, la posibilidad de que los lectores añadan el sitio a Favoritos de Google. La decisión 8 de "Decisiones vigentes" queda en pausa.
 
+**Qué dice la documentación de Google sobre colocar el botón en varias páginas (consultada el 17 dic 2026, https://developers.google.com/search/docs/appearance/favorites, actualizada por Google el 9 dic 2026):**
+- No limita el número de páginas. Indica poner el `<script>` en "tus páginas web" (preferiblemente en el `<head>`) y el `<div>` "en cualquier lugar donde quieras que aparezca el botón". Tener el botón en varias páginas es el uso previsto, así que la hipótesis de que el error fue ponerlo en varias no tiene apoyo en la documentación.
+- Dice que implementar el botón no es necesario para aparecer como favorito.
+- Ofrece una alternativa sin JavaScript: un enlace de texto o imagen a `https://www.google.com/preferences/favorites?q=nexaro-ia.com`. No carga script ni iframe de terceros.
+
+**Si tras la revisión el aviso desaparece:** recuperar la función con el **enlace directo** en lugar del botón con script, para no volver a meter el iframe oculto. No hacerlo antes de que Google conteste.
+
 ## 2026-12-15 — Color de los enlaces del texto
 
 **Qué:** los enlaces dentro del texto (por ejemplo "ayuda del Perfil de Negocio", "Google Search Central" y los de "Sigue leyendo") salían con los colores por defecto del navegador, azul y morado de visitado, sobre el fondo oscuro. Casi no se leían y no seguían la paleta. Se vio en una captura de `/` al revisar el botón de Favoritos.
