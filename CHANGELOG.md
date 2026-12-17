@@ -69,6 +69,8 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 - Dice que implementar el botón no es necesario para aparecer como favorito.
 - Ofrece una alternativa sin JavaScript: un enlace de texto o imagen a `https://www.google.com/preferences/favorites?q=nexaro-ia.com`. No carga script ni iframe de terceros.
 
+**Tercer cambio, 17 dic 2026 (prueba para aislar la causa):** el aviso se levantó tras la revisión. Por decisión de Wernher se **recuperó el botón de Favoritos exactamente como estaba** (script en el `<head>`, `<div google-favorites-btn>` en el pie y CSP ampliada, restaurado desde el commit `4dd730d`) en la home, `/servicios/` y la página de IA. El razonamiento: `/auth/` y los enlaces al panel llevaban semanas sin dar aviso, y lo único nuevo antes del 17 dic era el botón y la CSP del 15 dic. Los enlaces al panel siguen retirados. **Cómo leer el resultado:** si el aviso vuelve a aparecer, la causa está en el botón o en la CSP ampliada, y se retira de nuevo (y se usa el enlace directo, sin script). Si no vuelve en unos días, probablemente fue un falso positivo que Google reevaluó. Revisar Search Console (Problemas de seguridad) y el informe de Navegación segura en 2-3 días.
+
 **Si tras la revisión el aviso desaparece:** recuperar la función con el **enlace directo** en lugar del botón con script, para no volver a meter el iframe oculto. El aviso desapareció el 17 dic 2026; queda pendiente decidir si se recupera (decisión de Wernher). Si se recupera y el aviso vuelve, la causa estaría en ese elemento.
 
 ## 2026-12-15 — Color de los enlaces del texto
