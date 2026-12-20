@@ -218,3 +218,13 @@
   .compare-table th,.compare-table td{padding:12px 14px;border-top:1px solid var(--linea);text-align:left;vertical-align:top}
   .compare-table thead th{color:var(--papel);font-weight:700;border-top:0}
   .compare-table tbody th{color:var(--papel);font-weight:600;white-space:nowrap}
+
+/* Políticas legales y de seguridad */
+.policy-content { padding-top: 64px; padding-bottom: 72px; }
+.policy-content h1 { margin-bottom: 12px; }
+.policy-content h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin: 32px 0 12px; line-height: 1.3; }
+.policy-content p, .policy-content li { color: var(--papel-muted); margin-bottom: 14px; }
+.policy-content ul { padding-left: 24px; }
+.policy-date { font-size: .9rem; }
+.policy-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; padding: 16px 20px 0; font-size: .9rem; }
+@media (max-width: 560px) { .policy-content { padding-top: 40px; padding-bottom: 48px; } }
