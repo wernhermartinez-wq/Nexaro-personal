@@ -44,6 +44,16 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 # Historial
 
+## 2026-12-20 — FAQ de la home ampliada y enlace en el menú
+
+**Qué:** en `index.html`, la sección "Preguntas frecuentes" (`#preguntas`) pasa de 6 a 10 preguntas. Nuevas: cuándo se cobra la primera cuota, si se garantiza salir el primero en Google Maps o que ChatGPT recomiende el local, si hay que hacer todas las fases y qué puede hacer la IA en el local. Las respuestas repiten lo que ya dicen `/servicios/` y `/inteligencia-artificial-para-empresas/`. Las 6 preguntas anteriores no cambian. Se añaden las 4 al schema `FAQPage` con el mismo texto visible. El menú superior de la home suma el enlace "Preguntas" → `#preguntas`.
+
+**Por qué:** la objeción "¿me garantizáis el primer puesto?" solo se respondía en páginas internas, y la FAQ no tenía acceso desde el menú.
+
+**Cómo se comprobó:** las 10 preguntas visibles y las 10 del schema coinciden texto a texto (script de comparación) y el JSON-LD es válido. Pendiente: revisar en la preview que el menú con 4 enlaces cabe en móvil (≤560 px) y pasar la Prueba de resultados enriquecidos tras publicar.
+
+**Estado:** en la rama `faq-ampliada`, pendiente de publicar en `main`.
+
 ## 2026-12-17 — Se quitan los accesos públicos al panel de clientes
 
 **Qué:** se retiraron los botones "Entrar a mi panel →" de `empresas.html` (el de arriba y el del cierre) y los enlaces "Ver cómo es el panel →" de la home y de `/servicios/`. En el cierre de `empresas.html`, "Ver diagnóstico de mi local" pasó a ser el botón principal.
