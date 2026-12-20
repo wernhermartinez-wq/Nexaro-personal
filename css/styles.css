@@ -55,6 +55,7 @@
   header.top .top-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-family:'Karla',sans-serif;font-size:0.82rem;font-weight:600;color:var(--papel-muted);text-decoration:none;letter-spacing:0.01em;transition:color .2s ease}
   header.top .top-nav a:hover{color:var(--tiza-soft)}
   @media(max-width:560px){header.top .top-nav{top:8px;right:12px;gap:7px}header.top .top-nav a{min-width:44px;font-size:0.7rem}}
+  @media(max-width:400px){header.top .top-nav a.nav-faq{display:none}}
 
   .hero.wrap{min-height:100vh;display:flex;align-items:center;padding-top:110px;padding-bottom:70px}
   .hero-grid{display:grid;grid-template-columns:1fr 260px;gap:36px;align-items:start}

@@ -46,11 +46,11 @@ Search Console, 12 sep a 12 dic 2026 (antes de publicar el recorrido completo, l
 
 ## 2026-12-20 — FAQ de la home ampliada y enlace en el menú
 
-**Qué:** en `index.html`, la sección "Preguntas frecuentes" (`#preguntas`) pasa de 6 a 10 preguntas. Nuevas: cuándo se cobra la primera cuota, si se garantiza salir el primero en Google Maps o que ChatGPT recomiende el local, si hay que hacer todas las fases y qué puede hacer la IA en el local. Las respuestas repiten lo que ya dicen `/servicios/` y `/inteligencia-artificial-para-empresas/`. Las 6 preguntas anteriores no cambian. Se añaden las 4 al schema `FAQPage` con el mismo texto visible. El menú superior de la home suma el enlace "Preguntas" → `#preguntas`.
+**Qué:** en `index.html`, la sección "Preguntas frecuentes" (`#preguntas`) pasa de 6 a 10 preguntas. Nuevas: cuándo se cobra la primera cuota, si se garantiza salir el primero en Google Maps o que ChatGPT recomiende el local, si hay que hacer todas las fases y qué puede hacer la IA en el local. Las respuestas repiten lo que ya dicen `/servicios/` y `/inteligencia-artificial-para-empresas/`. Las 6 preguntas anteriores no cambian. Se añaden las 4 al schema `FAQPage` con el mismo texto visible. El menú superior de la home suma el enlace "Preguntas" → `#preguntas` (clase `nav-faq`). En pantallas de 400 px o menos ese enlace se oculta (`css/styles.css`), porque con cuatro enlaces el menú se montaba sobre el logo a 320 px.
 
 **Por qué:** la objeción "¿me garantizáis el primer puesto?" solo se respondía en páginas internas, y la FAQ no tenía acceso desde el menú.
 
-**Cómo se comprobó:** las 10 preguntas visibles y las 10 del schema coinciden texto a texto (script de comparación) y el JSON-LD es válido. Pendiente: revisar en la preview que el menú con 4 enlaces cabe en móvil (≤560 px) y pasar la Prueba de resultados enriquecidos tras publicar.
+**Cómo se comprobó:** las 10 preguntas visibles y las 10 del schema coinciden texto a texto (script de comparación) y el JSON-LD es válido. Menú comprobado en Chrome headless a 320, 360, 375, 414, 768 y 1280 px: sin solape con el logo ni scroll horizontal. Pendiente: pasar la Prueba de resultados enriquecidos tras publicar.
 
 **Estado:** en la rama `faq-ampliada`, pendiente de publicar en `main`.
 
